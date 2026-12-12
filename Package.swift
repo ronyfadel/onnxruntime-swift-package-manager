@@ -98,9 +98,11 @@ if let pod_archive_path = ProcessInfo.processInfo.environment["ORT_POD_LOCAL_PAT
     // ORT release
     package.targets.append(
        Target.binaryTarget(name: "onnxruntime",
-                           url: "https://download.onnxruntime.ai/pod-archive-onnxruntime-c-1.19.2.zip",
+                           // the same 1.19.2 framework, re-zipped and hosted here: download.onnxruntime.ai
+                           // has served an invalid certificate since Dec 2026 (microsoft/onnxruntime#34408)
+                           url: "https://storage.googleapis.com/vidcap-public-uploads/pod-archive-onnxruntime-c-1.19.2.zip",
                            // SHA256 checksum
-                           checksum: "28787ee2f966a2c47eb293322c733c5dc4b5e3327cec321c1fe31a7c698edf68")
+                           checksum: "fec39f5ffc36cc68df60f94dc020c8db1c958ecb3ad4f9df94c960b6fd5bce0b")
     )
 }
 
